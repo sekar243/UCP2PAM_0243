@@ -1,0 +1,73 @@
+<resources>
+    <string name="app_name">TernakKU</string>
+
+    <string name="judul_login">Login</string>
+    <string name="judul_register">Daftar Akun</string>
+    <string name="judul_home">TernakKU</string>
+    <string name="judul_detail">Detail Hewan</string>
+    <string name="judul_entry">Tambah Hewan</string>
+    <string name="judul_edit">Edit Hewan</string>
+
+    <string name="kembali">Kembali</string>
+    <string name="batal">Batal</string>
+    <string name="hapus">Hapus</string>
+    <string name="edit">Edit</string>
+    <string name="coba_lagi">Coba lagi</string>
+    <string name="status_tersedia">Tersedia</string>
+    <string name="status_terjual">Terjual</string>
+    <string name="filter_semua">Semua</string>
+
+    <string name="tagline">Pengelolaan Koleksi dan Informasi Hewan Ternak</string>
+    <string name="email">Email</string>
+    <string name="password">Password</string>
+    <string name="username">Username</string>
+    <string name="password_min">Password (min. 8 karakter)</string>
+    <string name="konfirmasi_password">Konfirmasi Password</string>
+    <string name="login">Login</string>
+    <string name="belum_punya_akun">Belum punya akun?</string>
+    <string name="daftar">Daftar</string>
+    <string name="registrasi_berhasil">Registrasi berhasil, silakan login</string>
+
+    <string name="sapaan_user">Halo, %1$s</string>
+    <string name="muat_ulang">Muat ulang</string>
+    <string name="logout">Logout</string>
+    <string name="konfirmasi_logout">Yakin ingin keluar dari akun?</string>
+    <string name="tambah_hewan">Tambah hewan</string>
+    <string name="cari_hint">Cari nama atau jenis hewan…</string>
+    <string name="hapus_pencarian">Hapus pencarian</string>
+    <string name="gagal_memuat_data">Gagal memuat data</string>
+    <string name="belum_ada_data">Belum ada data hewan</string>
+    <string name="belum_ada_data_desc">Tekan tombol + untuk menambahkan hewan ternak pertama.</string>
+    <string name="tidak_ditemukan">Tidak ditemukan</string>
+    <string name="tidak_ditemukan_desc">Tidak ada hewan yang cocok dengan pencarian.</string>
+    <string name="jumlah_hewan">%1$d hewan</string>
+    <string name="info_jenis_lahir">%1$s • Lahir: %2$s</string>
+    <string name="hapus_hewan">Hapus Hewan</string>
+    <string name="konfirmasi_hapus">Hapus \"%1$s\" dari katalog? Tindakan ini tidak dapat dibatalkan.</string>
+    <string name="gagal_memuat_detail">Gagal memuat detail</string>
+    <string name="data_tidak_ditemukan">Data tidak ditemukan</string>
+    <string name="label_id">ID</string>
+    <string name="label_jenis">Jenis</string>
+    <string name="label_tanggal_lahir">Tanggal Lahir</string>
+    <string name="label_umur">Umur</string>
+    <string name="label_dibuat">Dibuat</string>
+    <string name="label_diperbarui">Diperbarui</string>
+    <string name="edit_data">Edit Data</string>
+    <string name="hapus_data">Hapus Data</string>
+    <string name="menghapus">Menghapus…</string>
+
+    <string name="label_nama_wajib">Nama Hewan *</string>
+    <string name="hint_nama">contoh: Sapi Limosin 01</string>
+    <string name="label_jenis_wajib">Jenis *</string>
+    <string name="hint_jenis">contoh: Sapi, Kambing, Domba</string>
+    <string name="label_tanggal_opsional">Tanggal Lahir (opsional)</string>
+    <string name="pilih_tanggal">Pilih tanggal</string>
+    <string name="hapus_tanggal">Hapus tanggal</string>
+    <string name="info_kalender">Tekan ikon kalender untuk memilih</string>
+    <string name="label_harga_wajib">Harga (Rp) *</string>
+    <string name="prefix_rp">"Rp "</string>
+    <string name="label_status">Status</string>
+    <string name="tombol_tambah">Tambah Hewan</string>
+    <string name="tombol_simpan">Simpan Perubahan</string>
+    <string name="pilih">Pilih</string>
+</resources>
