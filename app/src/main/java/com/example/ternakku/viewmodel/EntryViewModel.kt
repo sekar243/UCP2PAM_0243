@@ -10,15 +10,19 @@ import com.example.ternakku.modeldata.HewanRequest
 import com.example.ternakku.modeldata.Resource
 import com.example.ternakku.repositori.RepositoryDataHewan
 import kotlinx.coroutines.launch
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 data class FormHewanUiState(
     val nama: String = "",
     val jenis: String = "",
-    val tanggalLahir: String = "",   // format YYYY-MM-DD (boleh kosong)
+    val tanggalLahir: String = "",
     val harga: String = "",
     val status: String = "tersedia",
     val namaError: String? = null,
     val jenisError: String? = null,
+    val tanggalError: String? = null,
     val hargaError: String? = null,
     val isLoading: Boolean = false,
     val isSaving: Boolean = false,
@@ -26,14 +30,18 @@ data class FormHewanUiState(
     val savedMessage: String? = null
 ) {
     val isValid: Boolean
-        get() = namaError == null && jenisError == null && hargaError == null
+        get() = namaError == null && jenisError == null && tanggalError == null && hargaError == null
 }
 
+fun hariIniIso(): String = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
 fun FormHewanUiState.denganValidasi(): FormHewanUiState {
     val hargaValue = harga.toLongOrNull()
     return copy(
         namaError = if (nama.isBlank()) "Nama hewan wajib diisi" else null,
         jenisError = if (jenis.isBlank()) "Jenis hewan wajib diisi" else null,
+        tanggalError = if (tanggalLahir.isNotBlank() && tanggalLahir > hariIniIso()) {
+            "Tanggal lahir tidak boleh melebihi hari ini"
+        } else null,
         hargaError = when {
             harga.isBlank() -> "Harga wajib diisi"
             hargaValue == null || hargaValue <= 0 -> "Harga harus lebih dari 0"

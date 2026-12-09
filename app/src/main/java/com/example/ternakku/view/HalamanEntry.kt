@@ -49,6 +49,8 @@ import com.example.ternakku.uicontroller.route.DestinasiEntry
 import com.example.ternakku.viewmodel.EntryViewModel
 import com.example.ternakku.viewmodel.FormHewanUiState
 import com.example.ternakku.viewmodel.PenyediaanViewModel
+import androidx.compose.material3.SelectableDates
+import com.example.ternakku.viewmodel.hariIniIso
 
 @Composable
 fun HalamanEntry(
@@ -134,7 +136,7 @@ fun FormInputHewan(
             trailingIcon = {
                 Row {
                     if (uiState.tanggalLahir.isNotBlank()) {
-                        IconButton(onClick = { onValueChange(uiState.copy(tanggalLahir = "")) }) {
+                        IconButton(onClick = { onValueChange(uiState.copy(tanggalLahir = "", tanggalError = null)) }) {
                             Icon(Icons.Default.Clear, contentDescription = stringResource(R.string.hapus_tanggal))
                         }
                     }
@@ -143,6 +145,7 @@ fun FormInputHewan(
                     }
                 }
             },
+            isError = uiState.tanggalError != null,
             supportingText = { Text(stringResource(R.string.info_kalender)) },
             singleLine = true,
             modifier = Modifier.fillMaxWidth()
@@ -199,15 +202,23 @@ fun FormInputHewan(
     }
 
     if (showDatePicker) {
+        val hariIni = hariIniIso()
         val datePickerState = rememberDatePickerState(
-            initialSelectedDateMillis = isoDateToMillis(uiState.tanggalLahir)
+            initialSelectedDateMillis = isoDateToMillis(uiState.tanggalLahir),
+            selectableDates = object : SelectableDates {
+                override fun isSelectableDate(utcTimeMillis: Long): Boolean =
+                    millisToIsoDate(utcTimeMillis) <= hariIni
+
+                override fun isSelectableYear(year: Int): Boolean =
+                    year <= hariIni.take(4).toInt()
+            }
         )
         DatePickerDialog(
             onDismissRequest = { showDatePicker = false },
             confirmButton = {
                 TextButton(onClick = {
                     datePickerState.selectedDateMillis?.let {
-                        onValueChange(uiState.copy(tanggalLahir = millisToIsoDate(it)))
+                        onValueChange(uiState.copy(tanggalLahir = millisToIsoDate(it), tanggalError = null))
                     }
                     showDatePicker = false
                 }) { Text(stringResource(R.string.pilih)) }
